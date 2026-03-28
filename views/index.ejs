@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media Platform</title>
+    <style>
+      :root {
+        --bg-ink: #1f2530;
+        --bg-soft: #e9edf2;
+        --panel: rgba(255, 255, 255, 0.9);
+        --border: #d3dae2;
+        --title: #162031;
+        --text: #334155;
+        --muted: #64748b;
+        --accent: #0f766e;
+        --accent-dark: #115e59;
+        --danger: #b42318;
+        --warning: #9a3412;
+        --success: #166534;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --shadow: 0 14px 42px rgba(16, 24, 40, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Gill Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 10%, #d9efe8 0, transparent 35%),
+          radial-gradient(circle at 90% 20%, #d8e5f4 0, transparent 32%),
+          linear-gradient(160deg, #f8fafc 0%, #eef2f7 45%, #e7edf4 100%);
+        min-height: 100vh;
+        padding: 26px;
+      }
+
+      .shell {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        gap: 22px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #182331 0%, #0f1c2c 100%);
+        color: #f8fafc;
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: "Baskerville", "Palatino Linotype", serif;
+        letter-spacing: 0.2px;
+        font-size: clamp(1.9rem, 4vw, 2.4rem);
+      }
+
+      .hero p {
+        margin: 10px 0 0;
+        color: #dbe8f6;
+        max-width: 75ch;
+        line-height: 1.5;
+      }
+
+      .top-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(20, 33, 56, 0.08);
+        backdrop-filter: blur(2px);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-family: "Baskerville", "Palatino Linotype", serif;
+        color: var(--title);
+        font-size: 1.8rem;
+      }
+
+      .hint {
+        margin: 0 0 14px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      label {
+        font-weight: 600;
+        color: #243244;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #c6d0dd;
+        border-radius: var(--radius-md);
+        background: #fff;
+        color: #1e293b;
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 2px solid rgba(15, 118, 110, 0.25);
+        border-color: var(--accent);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 11px;
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        color: #fff;
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .btn:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      }
+
+      .btn-secondary {
+        background: #5b6a7d;
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #c74132 0%, var(--danger) 100%);
+      }
+
+      .status {
+        margin-top: 12px;
+        border-radius: 999px;
+        padding: 6px 11px;
+        width: fit-content;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .status.ok {
+        color: #ecfdf3;
+        background: var(--success);
+      }
+
+      .status.warn {
+        color: #fff7ed;
+        background: var(--warning);
+      }
+
+      .posts-card {
+        overflow: hidden;
+      }
+
+      .posts-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .posts-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .post-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .post {
+        border: 1px solid #d7dee8;
+        border-radius: 14px;
+        padding: 14px;
+        background: #ffffff;
+        display: grid;
+        gap: 10px;
+      }
+
+      .post h3 {
+        margin: 0;
+        color: #162031;
+        font-size: 1.18rem;
+        font-family: "Baskerville", "Palatino Linotype", serif;
+      }
+
+      .post p {
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .post img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: cover;
+        border: 1px solid #d3dbe5;
+        border-radius: 10px;
+      }
+
+      .post-meta {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .post-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pager {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pager a {
+        color: #0b4d66;
+        font-weight: 700;
+      }
+
+      .pager a.disabled {
+        color: #94a3b8;
+        text-decoration: none;
+        pointer-events: none;
+      }
+
+      .empty {
+        border: 1px dashed #b9c6d8;
+        border-radius: 14px;
+        padding: 26px;
+        text-align: center;
+        color: #475569;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.46);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 1000;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        width: min(520px, 100%);
+        border-radius: var(--radius-lg);
+        background: #fff;
+        border: 1px solid #dae2ec;
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+
+      .modal h3 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+        color: var(--title);
+        font-family: "Baskerville", "Palatino Linotype", serif;
+      }
+
+      @media (max-width: 980px) {
+        .top-grid,
+        .post-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        body {
+          padding: 14px;
+        }
+
+        .hero,
+        .card {
+          padding: 16px;
+        }
+
+        .pager {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <h1>Social Media Posts</h1>
+        <p>
+          Manage your feed with a clean workflow: login for protected actions,
+          publish posts with images, and maintain content with edit and delete controls.
+        </p>
+      </header>
+
+      <section class="top-grid">
+        <section class="card">
+          <h2>Protected Access</h2>
+          <p class="hint">
+            Update and delete actions require JWT login. Demo credentials:
+            <strong>admin / admin123</strong>.
+          </p>
+
+          <form id="login-form" class="stack" autocomplete="on">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required />
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Login</button>
+              <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+          </form>
+
+          <div id="auth-status" class="status warn">Not logged in.</div>
+        </section>
+
+        <section class="card">
+          <h2>Create Post</h2>
+          <p class="hint">Publish directly from this page with optional image upload.</p>
+
+          <form
+            class="stack"
+            action="/posts/form"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required />
+
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="4" required></textarea>
+
+            <label for="image">Image (optional)</label>
+            <input id="image" name="image" type="file" accept="image/*" />
+
+            <button type="submit" class="btn btn-primary">Publish</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="card posts-card">
+        <div class="posts-head">
+          <h2>Latest Posts</h2>
+          <p>
+            Page <%= pagination.page %> of <%= pagination.totalPages %>
+            (<%= pagination.totalPosts %> total)
+          </p>
+        </div>
+
+        <% if (!posts.length) { %>
+        <div class="empty">No posts yet. Create your first post using the form above.</div>
+        <% } else { %>
+        <div class="post-grid">
+          <% posts.forEach((post) => { %>
+          <article class="post">
+            <h3><%= post.title %></h3>
+            <p><%= post.content %></p>
+
+            <% if (post.image) { %>
+            <img src="<%= post.image %>" alt="Post image" />
+            <% } %>
+
+            <div class="post-meta">
+              Posted: <%= new Date(post.createdAt).toLocaleString() %>
+            </div>
+
+            <div class="post-actions">
+              <button
+                type="button"
+                class="btn btn-secondary js-edit"
+                data-id="<%= post.id %>"
+                data-title="<%= post.title %>"
+                data-content="<%= post.content %>"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger js-delete"
+                data-id="<%= post.id %>"
+              >
+                Delete
+              </button>
+            </div>
+          </article>
+          <% }); %>
+        </div>
+
+        <div class="pager">
+          <a
+            class="<%= pagination.page <= 1 ? 'disabled' : '' %>"
+            href="/?page=<%= pagination.page - 1 %>"
+          >
+            Previous
+          </a>
+
+          <span>
+            Showing page <%= pagination.page %> / <%= pagination.totalPages %>
+          </span>
+
+          <a
+            class="<%= pagination.page >= pagination.totalPages ? 'disabled' : '' %>"
+            href="/?page=<%= pagination.page + 1 %>"
+          >
+            Next
+          </a>
+        </div>
+        <% } %>
+      </section>
+    </main>
+
+    <div id="edit-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <h3 id="edit-title">Edit Post</h3>
+        <form id="edit-form" class="stack">
+          <input id="edit-post-id" type="hidden" />
+
+          <label for="edit-post-title">Title</label>
+          <input id="edit-post-title" type="text" required />
+
+          <label for="edit-post-content">Content</label>
+          <textarea id="edit-post-content" rows="5" required></textarea>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" id="edit-cancel-btn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const TOKEN_KEY = "social-media-jwt";
+
+        const loginForm = document.getElementById("login-form");
+        const logoutBtn = document.getElementById("logout-btn");
+        const authStatus = document.getElementById("auth-status");
+
+        const editModal = document.getElementById("edit-modal");
+        const editForm = document.getElementById("edit-form");
+        const editCancelBtn = document.getElementById("edit-cancel-btn");
+        const editPostIdField = document.getElementById("edit-post-id");
+        const editTitleField = document.getElementById("edit-post-title");
+        const editContentField = document.getElementById("edit-post-content");
+
+        function getToken() {
+          return localStorage.getItem(TOKEN_KEY);
+        }
+
+        function setStatus(message, isOk) {
+          authStatus.textContent = message;
+          authStatus.className = "status " + (isOk ? "ok" : "warn");
+        }
+
+        function refreshStatus() {
+          if (getToken()) {
+            setStatus("Logged in. Protected actions enabled.", true);
+          } else {
+            setStatus("Not logged in.", false);
+          }
+        }
+
+        async function authorizedFetch(url, options) {
+          const token = getToken();
+
+          if (!token) {
+            alert("Please login first.");
+            return null;
+          }
+
+          const headers = options && options.headers ? options.headers : {};
+
+          return fetch(url, {
+            ...options,
+            headers: {
+              ...headers,
+              Authorization: "Bearer " + token,
+            },
+          });
+        }
+
+        function openEditModal(postId, title, content) {
+          editPostIdField.value = postId;
+          editTitleField.value = title;
+          editContentField.value = content;
+
+          editModal.classList.add("open");
+          editModal.setAttribute("aria-hidden", "false");
+          editTitleField.focus();
+        }
+
+        function closeEditModal() {
+          editModal.classList.remove("open");
+          editModal.setAttribute("aria-hidden", "true");
+          editForm.reset();
+        }
+
+        loginForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+
+          const response = await fetch("/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.token) {
+            setStatus(data.error || "Login failed.", false);
+            return;
+          }
+
+          localStorage.setItem(TOKEN_KEY, data.token);
+          setStatus("Login successful.", true);
+          loginForm.reset();
+        });
+
+        logoutBtn.addEventListener("click", function () {
+          localStorage.removeItem(TOKEN_KEY);
+          refreshStatus();
+        });
+
+        document.querySelectorAll(".js-edit").forEach(function (button) {
+          button.addEventListener("click", function () {
+            openEditModal(
+              button.dataset.id,
+              button.dataset.title || "",
+              button.dataset.content || ""
+            );
+          });
+        });
+
+        editForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const postId = editPostIdField.value;
+          const title = editTitleField.value.trim();
+          const content = editContentField.value.trim();
+
+          const response = await authorizedFetch("/posts/" + postId, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, content }),
+          });
+
+          if (!response) {
+            return;
+          }
+
+          if (!response.ok) {
+            const data = await response.json();
+            alert(data.error || "Update failed.");
+            return;
+          }
+
+          closeEditModal();
+          window.location.reload();
+        });
+
+        document.querySelectorAll(".js-delete").forEach(function (button) {
+          button.addEventListener("click", async function () {
+            const postId = button.dataset.id;
+
+            if (!confirm("Delete this post?")) {
+              return;
+            }
+
+            const response = await authorizedFetch("/posts/" + postId, {
+              method: "DELETE",
+            });
+
+            if (!response) {
+              return;
+            }
+
+            if (!response.ok) {
+              const data = await response.json();
+              alert(data.error || "Delete failed.");
+              return;
+            }
+
+            window.location.reload();
+          });
+        });
+
+        editCancelBtn.addEventListener("click", closeEditModal);
+
+        editModal.addEventListener("click", function (event) {
+          if (event.target === editModal) {
+            closeEditModal();
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && editModal.classList.contains("open")) {
+            closeEditModal();
+          }
+        });
+
+        refreshStatus();
+      })();
+    </script>
+  </body>
+</html>

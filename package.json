@@ -1,0 +1,27 @@
+{
+  "name": "social-media-platform-with-express.js-academic-",
+  "version": "1.0.0",
+  "description": "Simple Social Media Platform REST API using Express.js with JWT auth, multer upload, and EJS rendering.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"No tests specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rushela/Social-Media-Platform-with-Express.js-Academic-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rushela/Social-Media-Platform-with-Express.js-Academic-/issues"
+  },
+  "homepage": "https://github.com/rushela/Social-Media-Platform-with-Express.js-Academic-#readme",
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1"
+  }
+}
